@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseDeck Music Player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="PulseDeck music player">
+      <section class="player-panel" aria-label="Now playing">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">PulseDeck</p>
+            <h1>Now Playing</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="favoriteBtn" type="button" aria-label="Favorite track" title="Favorite">
+              <i data-lucide="heart"></i>
+            </button>
+            <button class="icon-button" id="themeBtn" type="button" aria-label="Toggle theme" title="Theme">
+              <i data-lucide="sun"></i>
+            </button>
+          </div>
+        </header>
+
+        <div class="artwork-wrap">
+          <img id="coverArt" class="cover-art" src="" alt="" />
+          <div class="vinyl-disc" aria-hidden="true"></div>
+        </div>
+
+        <section class="track-details" aria-live="polite">
+          <p class="track-kicker" id="trackGenre">Electronic</p>
+          <h2 id="trackTitle">Track title</h2>
+          <p id="trackArtist">Artist</p>
+          <p class="playback-status" id="playbackStatus">Ready</p>
+        </section>
+
+        <section class="timeline" aria-label="Playback progress">
+          <div class="time-row">
+            <span id="currentTime">0:00</span>
+            <span id="duration">0:00</span>
+          </div>
+          <input
+            id="progress"
+            class="range progress-range"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Seek playback position"
+          />
+        </section>
+
+        <section class="controls" aria-label="Playback controls">
+          <button class="icon-button control-toggle" id="shuffleBtn" type="button" aria-label="Shuffle" title="Shuffle">
+            <i data-lucide="shuffle"></i>
+          </button>
+          <button class="icon-button control-main" id="prevBtn" type="button" aria-label="Previous track" title="Previous">
+            <i data-lucide="skip-back"></i>
+          </button>
+          <button class="icon-button control-main" id="restartBtn" type="button" aria-label="Restart track" title="Restart">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+          <button class="icon-button play-button" id="playBtn" type="button" aria-label="Play" title="Play">
+            <i data-lucide="play"></i>
+          </button>
+          <button class="icon-button control-main" id="nextBtn" type="button" aria-label="Next track" title="Next">
+            <i data-lucide="skip-forward"></i>
+          </button>
+          <button class="icon-button control-toggle" id="repeatBtn" type="button" aria-label="Repeat off" title="Repeat">
+            <i data-lucide="repeat"></i>
+          </button>
+        </section>
+
+        <section class="volume-panel" aria-label="Volume">
+          <button class="icon-button" id="muteBtn" type="button" aria-label="Mute" title="Mute">
+            <i data-lucide="volume-2"></i>
+          </button>
+          <input
+            id="volume"
+            class="range"
+            type="range"
+            min="0"
+            max="1"
+            value="0.8"
+            step="0.01"
+            aria-label="Volume level"
+          />
+          <span id="volumeValue">80%</span>
+        </section>
+
+        <section class="visualizer" aria-label="Audio visualizer">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </section>
+      </section>
+
+      <aside class="library-panel" aria-label="Music library">
+        <div class="library-header">
+          <div>
+            <p class="eyebrow">Library</p>
+            <h2>Playlist</h2>
+          </div>
+          <span class="track-count" id="trackCount">0 tracks</span>
+        </div>
+
+        <label class="search-box" for="searchInput">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <input id="searchInput" type="search" placeholder="Search songs" autocomplete="off" />
+        </label>
+
+        <div class="filter-row" role="group" aria-label="Playlist filters">
+          <button class="chip active" type="button" data-filter="all">All</button>
+          <button class="chip" type="button" data-filter="favorites">Favorites</button>
+          <button class="chip" type="button" data-filter="recent">Recent</button>
+        </div>
+
+        <ol class="playlist" id="playlist" aria-label="Available songs"></ol>
+      </aside>
+
+      <audio id="audio" preload="metadata" playsinline></audio>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
